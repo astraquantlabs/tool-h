@@ -1,41 +1,32 @@
-# Tool-H — Experimental Flask Utility
+# TOOL-H (experimental)
 
-An experimental Flask application that combines a local system-information view, a network-discovery helper, and other small utilities.
+An unfinished Flask-based utility combining system information, a local network-discovery experiment, password checks, report generation, and an optional AI integration.
 
-> **Security warning — do not deploy this application to a public server.** The current code starts Flask on `0.0.0.0`, has no demonstrated authentication or CSRF protection, and triggers network discovery while serving the home page. Treat it as an untrusted local prototype. Do not expose it to the internet or an untrusted LAN.
+> **Security warning:** this repository is not safe for public or internet-facing deployment in its current state.
 
-## Current implementation
+## Current implementation risks
 
-The repository contains:
+The current application has important security gaps that must be addressed before it is exposed to any other user:
 
-- A Flask application and HTML templates.
-- A network-discovery helper using a configured private address range.
-- System-information and report helpers.
-- A password-checking helper.
-- An AI integration module.
+- The Flask app binds to `0.0.0.0`, making it listen on all network interfaces.
+- No authentication or authorization layer is visible in the current request flow.
+- The home route triggers a network scan on page load.
+- The scanner uses a hard-coded private network range.
+- User-submitted form values are passed to helper functions whose validation and data-handling behavior must be reviewed.
+- CSRF protection, request limits, safe error handling, and production deployment configuration have not been established.
 
-The current implementation is incomplete. The presence of a feature module does not mean the feature is secure, production-ready, or fully tested.
+## Safe status
+
+Treat this as a local development experiment only. Do not deploy it to a public host, expose it through port forwarding, or use it to scan networks you do not own or have explicit permission to assess. Do not enter real passwords or sensitive information.
 
 ## Before any deployment
 
-A security review and remediation are required before this project is run outside an isolated development environment. At minimum:
+A security review must verify authentication and authorization, CSRF protection, input validation, safe output rendering, rate limiting, network-scan scope enforcement, secret management, logging redaction, dependency maintenance, and production server configuration. The scanner must not run automatically for unauthenticated requests.
 
-- Bind to loopback by default and do not expose the development server.
-- Add authentication and authorization before exposing any interface.
-- Add CSRF protection, input validation, request limits, and safe error handling.
-- Make network discovery explicit and restricted to networks the operator owns or is authorized to assess.
-- Remove secrets from source and load them from environment variables.
-- Add tests for access control, input handling, and error paths.
-- Use a production WSGI server only after the application has been reviewed and hardened.
+## Current setup
 
-## Development status
+The project currently uses Flask and imports additional local modules. Dependency and runtime instructions are incomplete; inspect the source and dependency manifest before attempting to run it. Do not treat a successful local start as evidence of security.
 
-Experimental / not production-ready. Issues and pull requests should focus on security, documentation, and test coverage before feature expansion.
+## Contributing
 
-## Responsible use
-
-Only assess devices and networks for which you have explicit authorization. Do not publish private IP inventories, credentials, or system reports.
-
-## License
-
-See the repository's LICENSE, if present.
+Security fixes should be narrowly scoped, tested, and documented. Do not add features that increase remote access or scanning capability before the security boundaries above are addressed.
