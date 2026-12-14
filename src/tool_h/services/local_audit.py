@@ -3,11 +3,21 @@ from __future__ import annotations
 import socket
 from typing import Any
 
-import psutil
+try:
+    import psutil
+except ImportError:  # Android/Termux: listener metadata is unavailable without psutil.
+    psutil = None  # type: ignore[assignment]
 
 
 def list_listening_services() -> dict[str, Any]:
     """Inventory sockets already listening on this device; never probes remote hosts."""
+    if psutil is None:
+        return {
+            "available": False,
+            "warning": "Listener inventory requires psutil, which is unavailable on Android/Termux.",
+            "listeners": [],
+        }
+
     try:
         connections = psutil.net_connections(kind="inet")
     except (psutil.AccessDenied, OSError, NotImplementedError) as exc:
