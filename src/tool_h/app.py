@@ -18,7 +18,7 @@ from tool_h.storage import HistoryStore
 class ToolHApp(App[None]):
     TITLE="TOOL-H // ASTRAQUANT LABS"; SUB_TITLE="DEFENSIVE SECURITY CONSOLE"
     CSS="""Screen {background:#070b10;color:#d8e5ee;} #brand {height:3;content-align:center middle;color:#55f2b2;text-style:bold;border:round #1b8f70;} #status {height:3;color:#5edfff;content-align:center middle;} #layout {height:1fr;} #menu {width:34;border:round #176c62;padding:1;} #workspace {width:1fr;border:round #176c62;padding:1;} #output {height:1fr;border:round #284b5a;} Button {width:100%;margin-bottom:1;background:#10251f;border:round #237d62;} Button:hover {background:#174b3a;} Input {margin:1 0;border:round #287b88;} .section-title {color:#55f2b2;text-style:bold;}"""
-    BINDINGS=[("q","quit","Quit"),("r","refresh","Refresh system")]
+    BINDINGS = (("q", "quit", "Quit"), ("r", "refresh", "Refresh system"))
     def __init__(self)->None:
         super().__init__(); self.history=HistoryStore(database_path()); self.last_result:dict[str,Any]={}
     def compose(self)->ComposeResult:
