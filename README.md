@@ -43,7 +43,7 @@ On Termux, install Python with `pkg install python`, then follow the same virtua
 
 ```bash
 python -m pytest
-python -m ruff check --select F .
+python -m ruff check .
 python -m compileall -q src tests
 ```
 

@@ -17,5 +17,5 @@ jobs:
           cache: pip
       - run: python -m pip install -e ".[dev,security]"
       - run: python -m pytest
-      - run: python -m ruff check --select F .
+      - run: python -m ruff check .
       - run: python -m compileall -q src tests

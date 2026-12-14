@@ -10,7 +10,7 @@ def list_listening_services() -> dict[str, Any]:
     """Inventory sockets already listening on this device; never probes remote hosts."""
     try:
         connections = psutil.net_connections(kind="inet")
-    except (psutil.AccessDenied, OSError) as exc:
+    except (psutil.AccessDenied, OSError, NotImplementedError) as exc:
         return {"available": False, "warning": f"Listener inventory unavailable: {exc}", "listeners": []}
 
     listeners: list[dict[str, Any]] = []
