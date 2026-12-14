@@ -1,5 +1,6 @@
 from __future__ import annotations
-import math, string
+import math
+import string
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
