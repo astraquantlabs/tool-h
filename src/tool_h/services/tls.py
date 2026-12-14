@@ -10,6 +10,6 @@ def inspect_certificate(hostname: str, timeout: float=5.0) -> dict[str,str|int]:
     if ip is not None and not ip.is_global: raise ValueError("TLS inspection is limited to public IP addresses.")
     ctx=ssl.create_default_context()
     with socket.create_connection((host,443),timeout=timeout) as raw:
-        with ctx.wrap_socket(raw,server_hostname=host if ip is None else None) as conn:
+        with ctx.wrap_socket(raw,server_hostname=host) as conn:
             cert=conn.getpeercert(); expiry=datetime.strptime(cert["notAfter"],"%b %d %H:%M:%S %Y %Z").replace(tzinfo=timezone.utc)
             return {"tls_version":conn.version() or "unknown","cipher":conn.cipher()[0] if conn.cipher() else "unknown","expires_utc":expiry.isoformat(),"days_until_expiry":(expiry-datetime.now(timezone.utc)).days}

@@ -28,10 +28,10 @@ class ToolHApp(App[None]):
                 yield Static("MODULES",classes="section-title")
                 for label,ident in [("01 System intelligence","system"),("02 Local interfaces","interfaces"),("03 Password analysis","password"),("04 DNS resolution","dns"),("05 TLS certificate","tls"),("06 Web security headers","web"),("07 Assessment history","history"),("08 Export last report","export"),("09 Clear output","clear")]: yield Button(label,id=ident)
             with Vertical(id="workspace"):
-                yield Static("OPERATOR WORKSPACE",classes="section-title"); yield Input(placeholder="Hostname / URL / password (not saved)",id="target"); yield RichLog(id="output",wrap=True,markup=True,highlight=True)
+                yield Static("OPERATOR WORKSPACE",classes="section-title"); yield Input(placeholder="Hostname / URL / password (not saved)",id="target"); yield RichLog(id="output",wrap=True,markup=False,highlight=False)
         yield Footer()
     def on_mount(self)->None:
-        self.query_one("#output",RichLog).write("[bold green]TOOL-H initialized.[/]"); self.query_one("#output",RichLog).write("Select a module. Network checks require a public target."); self._system()
+        log=self.query_one("#output",RichLog); log.write(Text("TOOL-H initialized.",style="bold green")); log.write(Text("Select a module. Network checks require a public target.",style="cyan")); self._system()
     def _write(self,title:str,payload:Any)->None:
         log=self.query_one("#output",RichLog); log.write(Text(f"\\n◆ {title}",style="bold #55f2b2")); log.write(json.dumps(payload,indent=2,default=str))
         if isinstance(payload,dict): self.last_result={"title":title,"data":payload}; self.history.record(title.lower().replace(" ","_"),payload)
@@ -54,7 +54,7 @@ class ToolHApp(App[None]):
                 self.notify(f"Report exported: {export_json('assessment',self.last_result,data_dir()/'reports')}")
             elif action=="clear": self.query_one("#output",RichLog).clear()
         except (ValueError,OSError,RuntimeError) as exc:
-            self.query_one("#output",RichLog).write(f"[bold red]Assessment error:[/] {exc}"); self.notify(str(exc),severity="error")
+            self.query_one("#output",RichLog).write(Text(f"Assessment error: {exc}",style="bold red")); self.notify(str(exc),severity="error")
     def action_refresh(self)->None: self._system()
 
 def main()->None: ToolHApp().run()
