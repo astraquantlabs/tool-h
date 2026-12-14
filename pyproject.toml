@@ -4,14 +4,15 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tool-h"
-version = "2.1.0"
+version = "2.1.1"
 description = "Local-first defensive security terminal suite"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
-dependencies = ["textual>=0.70,<2", "rich>=13.7,<15", "psutil>=5.9,<8"]
+dependencies = ["textual>=0.70,<2", "rich>=13.7,<15"]
 
 [project.optional-dependencies]
+desktop = ["psutil>=5.9,<8"]
 dev = ["pytest>=8,<9", "pytest-cov>=5,<7", "ruff>=0.5,<1"]
 security = ["pip-audit>=2.7,<3"]
 

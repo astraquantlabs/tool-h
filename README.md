@@ -4,28 +4,30 @@
 
 TOOL-H is a full-screen Textual terminal application for defensive system and web-security diagnostics. It uses a dark terminal interface, keyboard navigation, local history, and JSON reports.
 
-> **Status:** Version 2.1.0. This is a defensive assessment aid, not a guarantee that a system is secure. Review findings and limitations before relying on them.
+> **Status:** Version 2.1.1. This is a defensive assessment aid, not a guarantee that a system is secure. Review findings and limitations before relying on them.
 
 ## Modules
 
 | Module | Purpose |
 |---|---|
 | System intelligence | OS, Python, CPU, memory and disk diagnostics |
-| Local interfaces | Displays addresses assigned to this device; does not probe other hosts |
+| Local interfaces | Displays interface names and, when supported, assigned addresses |
 | Local listening services | Lists sockets already listening on this device and associated process metadata |
 | Password analysis | Local quality estimate; input is masked and never saved or logged |
 | DNS resolution | Resolves a hostname and reports returned addresses |
 | TLS certificate | Inspects certificate validity and negotiated TLS details |
 | Web security headers | Checks common HTTP response headers on public destinations |
 | Dependency audit | Optional pip-audit check for known Python package advisories |
-| Self-tests | Runs TOOL-H's own local pytest suite |
+| Self-tests | Runs TOOL-H's local pytest suite when development dependencies are installed |
 | History and reports | Stores assessment summaries locally and exports JSON |
 
-## Install
+## Install on Android / Termux (Redmi phones)
 
-Requires Python 3.11 or newer.
+Native Termux is supported without psutil. Android does not support psutil builds, so TOOL-H uses Python's standard library for system, memory, CPU, disk, and interface-name diagnostics. Detailed per-interface addresses and local listener/process inventory are limited without psutil.
 
 ```bash
+pkg update
+pkg install python git
 git clone https://github.com/astraquantlabs/tool-h.git
 cd tool-h
 python -m venv .venv
@@ -35,9 +37,27 @@ python -m pip install -e ".[dev,security]"
 tool-h
 ```
 
-For the minimal runtime only, use `python -m pip install -e .`. The optional dependency audit requires the `security` extra. The self-test module requires the `dev` extra.
+If you already cloned TOOL-H, update it instead:
 
-On Termux, install Python with `pkg install python`, then follow the same virtual-environment steps. Terminal compatibility depends on the terminal emulator and screen size.
+```bash
+cd ~/tool-h
+git pull origin main
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev,security]"
+tool-h
+```
+
+## Install on Linux desktop
+
+For full interface addresses and listener/process inventory, install the optional desktop extra:
+
+```bash
+python -m pip install -e ".[desktop,dev,security]"
+tool-h
+```
+
+For a minimal runtime install, use `python -m pip install -e .`. The `security` extra enables the dependency audit; the `dev` extra enables the self-test module.
 
 ## Development checks
 
