@@ -24,12 +24,19 @@ def test_listener_inventory_only_returns_local_listeners(monkeypatch):
 
     result = list_listening_services()
 
-    assert len(result) == 1
-    assert result[0]["address"] == "127.0.0.1"
-    assert result[0]["port"] == 8080
-    assert result[0]["process"] == "dev-server"
+    assert result["available"] is True
+    assert len(result["listeners"]) == 1
+    assert result["listeners"][0]["address"] == "127.0.0.1"
+    assert result["listeners"][0]["port"] == 8080
+    assert result["listeners"][0]["process"] == "dev-server"
 
 
 def test_listener_inventory_handles_permission_denied(monkeypatch):
-    monkeypatch.setattr(psutil, "net_connections", lambda kind: (_ for _ in ()).throw(psutil.AccessDenied()))
-    assert list_listening_services() == []
+    monkeypatch.setattr(
+        psutil,
+        "net_connections",
+        lambda kind: (_ for _ in ()).throw(psutil.AccessDenied()),
+    )
+    result = list_listening_services()
+    assert result["available"] is False
+    assert result["listeners"] == []

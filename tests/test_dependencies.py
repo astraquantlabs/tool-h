@@ -1,4 +1,5 @@
 import json
+import shutil
 import subprocess
 
 import pytest
@@ -25,6 +26,7 @@ def test_parse_audit_output_handles_clean_environment():
 
 def test_dependency_audit_has_timeout_and_no_shell(monkeypatch):
     observed = {}
+    monkeypatch.setattr(shutil, "which", lambda name: "/venv/bin/pip-audit")
     def fake_run(command, **kwargs):
         observed.update(kwargs)
         return subprocess.CompletedProcess(command, 0, stdout='{"dependencies":[]}', stderr="")
@@ -36,6 +38,7 @@ def test_dependency_audit_has_timeout_and_no_shell(monkeypatch):
 
 
 def test_dependency_audit_reports_timeout(monkeypatch):
+    monkeypatch.setattr(shutil, "which", lambda name: "/venv/bin/pip-audit")
     def fake_run(command, **kwargs):
         raise subprocess.TimeoutExpired(command, kwargs["timeout"])
     monkeypatch.setattr(subprocess, "run", fake_run)
