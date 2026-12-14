@@ -1,5 +1,6 @@
 from __future__ import annotations
-import ipaddress, socket
+import ipaddress
+import socket
 
 def resolve_hostname(hostname: str) -> list[str]:
     host=hostname.strip().rstrip(".")
