@@ -21,9 +21,9 @@ TOOL-H is a full-screen Textual terminal application for defensive system and we
 | Self-tests | Runs TOOL-H's local pytest suite when development dependencies are installed |
 | History and reports | Stores assessment summaries locally and exports JSON |
 
-## Install on Android / Termux (Redmi phones)
+## Install on Android with Termux
 
-Native Termux is supported without psutil. Android does not support psutil builds, so TOOL-H uses Python's standard library for system, memory, CPU, disk, and interface-name diagnostics. Detailed per-interface addresses and local listener/process inventory are limited without psutil.
+TOOL-H supports Termux on Android devices that can run the Termux app and its supported Python environment. Install Termux from a trusted, maintained distribution source. Android/Termux installations do not require psutil; TOOL-H uses Python's standard library for system, memory, CPU, disk, and interface-name diagnostics. Detailed per-interface addresses and local listener/process inventory are limited without psutil.
 
 ```bash
 pkg update
