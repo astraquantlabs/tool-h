@@ -14,7 +14,7 @@ def test_self_test_runner_uses_fixed_pytest_command(monkeypatch):
     monkeypatch.setattr(subprocess, "run", fake_run)
     result = run_self_tests()
     assert result["returncode"] == 0
-    assert observed["command"][-2:] == ["-m", "pytest"]
+    assert observed["command"][-2:] == ["pytest", "-q"]
     assert observed["kwargs"]["shell"] is False
 
 
