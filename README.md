@@ -1,44 +1,41 @@
 # Tool-H — Experimental Flask Utility
 
-An experimental Flask application that combines system information, a basic network-discovery module, reporting, and optional AI-related functionality.
+An experimental Flask application that combines a local system-information view, a network-discovery helper, and other small utilities.
 
-<aside>
-**Security status: NOT FOR PUBLIC DEPLOYMENT.** The current source is an early prototype. Do not expose it to the internet or an untrusted network.
-</aside>
+> **Security warning — do not deploy this application to a public server.** The current code starts Flask on `0.0.0.0`, has no demonstrated authentication or CSRF protection, and triggers network discovery while serving the home page. Treat it as an untrusted local prototype. Do not expose it to the internet or an untrusted LAN.
 
 ## Current implementation
 
-The repository contains a Flask entry point and separate modules for scanning, system information, reporting, logging, and optional AI-related functionality. The scanner currently contains a hard-coded private-network target. The application binds to all network interfaces in its current entry point.
+The repository contains:
 
-## Known security gaps
+- A Flask application and HTML templates.
+- A network-discovery helper using a configured private address range.
+- System-information and report helpers.
+- A password-checking helper.
+- An AI integration module.
 
-Before this project can be considered safe to deploy, it needs a security redesign and verification:
+The current implementation is incomplete. The presence of a feature module does not mean the feature is secure, production-ready, or fully tested.
 
-- Authentication and authorization are not established by the current visible entry point.
-- Binding to `0.0.0.0` exposes the service on reachable interfaces; use loopback-only binding during local development.
-- Network targets must be explicitly supplied, validated, and restricted to authorized ranges.
-- Add CSRF protection for browser-based state-changing requests.
-- Add request-size limits, rate limits, secure session configuration, and input validation.
-- Do not expose scanner output, system details, or generated reports to unauthenticated users.
-- Review AI-provider data handling and never send secrets or private network data without an explicit, documented reason.
+## Before any deployment
 
-## Safe development posture
+A security review and remediation are required before this project is run outside an isolated development environment. At minimum:
 
-Keep the application on a trusted local machine while it is being reviewed. Do not scan networks you do not own or have explicit permission to assess. Do not run the application with elevated privileges.
+- Bind to loopback by default and do not expose the development server.
+- Add authentication and authorization before exposing any interface.
+- Add CSRF protection, input validation, request limits, and safe error handling.
+- Make network discovery explicit and restricted to networks the operator owns or is authorized to assess.
+- Remove secrets from source and load them from environment variables.
+- Add tests for access control, input handling, and error paths.
+- Use a production WSGI server only after the application has been reviewed and hardened.
 
-## Roadmap
+## Development status
 
-1. Define the intended user and threat model.
-2. Add automated tests for access control and input validation.
-3. Replace implicit network targets with explicit, authorized scope.
-4. Add authentication, CSRF defenses, rate limiting, and secure configuration.
-5. Review data retention, report access, and third-party API data flows.
-6. Add deployment documentation only after security tests pass.
+Experimental / not production-ready. Issues and pull requests should focus on security, documentation, and test coverage before feature expansion.
 
-## Contributing
+## Responsible use
 
-Security reports should not include live targets, credentials, private IP inventories, or sensitive reports. Propose changes with tests and a clear description of their security impact.
+Only assess devices and networks for which you have explicit authorization. Do not publish private IP inventories, credentials, or system reports.
 
 ## License
 
-See the repository's `LICENSE` file, if present.
+See the repository's LICENSE, if present.
